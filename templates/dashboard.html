@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Sensor IoT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Dashboard Monitoring Sensor IoT</h1>
+
+        {% if data.error %}
+        <div class="error">
+            <p>❌ Gagal mengambil data: {{ data.error }}</p>
+        </div>
+        {% else %}
+        <div class="cards">
+            <div class="card">
+                <h2>Suhu Maksimum</h2>
+                <p class="value">{{ data.suhumax }} °C</p>
+            </div>
+            <div class="card">
+                <h2>Suhu Minimum</h2>
+                <p class="value">{{ data.suhumin }} °C</p>
+            </div>
+            <div class="card">
+                <h2>Suhu Rata-rata</h2>
+                <p class="value">{{ data.suhurata }} °C</p>
+            </div>
+        </div>
+
+        <h2>📅 Data Suhu & Kelembaban Maksimum</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>ID</th>
+                    <th>Suhu</th>
+                    <th>Kelembaban</th>
+                    <th>Kecerahan</th>
+                    <th>Timestamp</th>
+                    <th>Bulan-Tahun</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i, item in enumerate(data.nilai_suhu_max_humid_max) %}
+                    {% set key = i|string %}
+                    {% set d = item[key] %}
+                    {% set m = data.month_year_max[i][key] %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ d.idx }}</td>
+                        <td>{{ d.suhun }}</td>
+                        <td>{{ d.humid }}</td>
+                        <td>{{ d.kecerahan }}</td>
+                        <td>{{ d.timestamp }}</td>
+                        <td>{{ m.month_year }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</body>
+</html>

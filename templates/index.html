@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Sensor IoT</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 20px;
+        }
+        h1 { color: #333; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ccc;
+        }
+        th {
+            background: #007BFF;
+            color: white;
+        }
+        .btn {
+            padding: 8px 15px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .on { background-color: #28a745; }
+        .off { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <h1>Dashboard Monitoring Sensor</h1>
+
+    <div>
+        <a href="/publish/ON" class="btn on">Turn ON</a>
+        <a href="/publish/OFF" class="btn off">Turn OFF</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Sensor</th>
+                <th>Nilai</th>
+                <th>Bulan & Tahun</th>
+                <th>Waktu</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.sensor_name }}</td>
+                <td>{{ row.sensor_value }}</td>
+                <td>{{ row.monthyear }}</td>
+                <td>{{ row.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
